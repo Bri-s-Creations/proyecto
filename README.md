@@ -25,9 +25,14 @@ Programación funcional/
 │       └── bitacora-estudio/
 │           └── SKILL.md              # Skill de tracking de aprendizaje
 ├── backend/                          # Servicios del Backend (FastAPI)
+│   ├── Dockerfile                    # Contenedor para la API de FastAPI
+│   ├── requirements.txt              # Dependencias del backend (fastapi, uvicorn, pydantic)
 │   ├── main.py                       # Servidor y API REST (/evaluar)
-│   └── hechos.py                     # Base de hechos verificados (Ground Truth local)
+│   ├── hechos.py                     # Motor de verificación fáctica funcional
+│   └── hechos.json                   # Base de datos externa de hechos verificados (Ground Truth)
 ├── frontend/                         # Aplicación de Interfaz de Usuario (Streamlit)
+│   ├── Dockerfile                    # Contenedor para la UI de Streamlit
+│   ├── requirements.txt              # Dependencias del frontend (streamlit, requests)
 │   └── app.py                        # UI interactiva y cliente HTTP de TrueShield
 ├── filtro_ia/                        # Paquete principal del filtro funcional
 │   ├── __init__.py                   # Interfaz pública del paquete
@@ -43,6 +48,7 @@ Programación funcional/
 │   ├── planeacion-docente.md         # Planeación del curso de Programación Funcional
 │   ├── Corrección de Alucinaciones en Modelos de Lenguaje.docx
 │   └── MATA LOPEZ WALTER ALEXANDER - PROGRAMACIÃ_N FUNCIONAL.pdf
+├── docker-compose.yml                # Orquestador multi-servicio (Backend + Frontend)
 ├── .gitignore                        # Reglas de exclusión de Git
 └── README.md                         # Descripción general y mapa de la arquitectura
 ```
@@ -51,18 +57,36 @@ Programación funcional/
 
 ## 🚀 Ejecución de Servicios
 
-### 1. Backend (FastAPI / Uvicorn)
+### Opción A: Despliegue con Docker Compose (Recomendado)
+Desde la raíz del proyecto, ejecuta:
+```bash
+docker compose up --build
+```
+Esto construirá y levantará ambos contenedores en una red bridge aislada:
+- **Backend (FastAPI):** `http://localhost:8000` (Docs interactivos en `/docs`)
+- **Frontend (Streamlit):** `http://localhost:8501`
+
+Para detener los servicios:
+```bash
+docker compose down
+```
+
+### Opción B: Ejecución Local Manual
+
+#### 1. Backend (FastAPI / Uvicorn)
 Desde el directorio `/backend`:
 ```bash
 cd backend
+pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 El servidor quedará disponible en `http://127.0.0.1:8000`.
 
-### 2. Frontend (Streamlit)
+#### 2. Frontend (Streamlit)
 Desde el directorio `/frontend`:
 ```bash
 cd frontend
+pip install -r requirements.txt
 streamlit run app.py
 ```
 La interfaz se abrirá automáticamente en tu navegador web (por defecto en `http://localhost:8501`).

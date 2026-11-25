@@ -1,0 +1,88 @@
+{
+  "universidad_colima": {
+    "nombre": "Universidad de Colima",
+    "siglas": "UdeC",
+    "rector_actual": "Dr. Christian Jorge Torres Ortiz Zermeño",
+    "ex_rectores_recientes": [
+      "José Eduardo Hernández Nava",
+      "Ramón Arturo Cedillo Nakay",
+      "Miguel Ángel Aguayo López"
+    ],
+    "lema": "Estudia, Lucha, Trabaja",
+    "fundacion": "16 de septiembre de 1940",
+    "fundador": "Coronel Pedro Torres Ortiz",
+    "mascota": "Loros de la Universidad de Colima",
+    "secretario_general": "Dr. Joel Nino Jr.",
+    "campus_sedes": [
+      "Campus Coquimatlán",
+      "Campus Central Colima",
+      "Campus Norte Colima",
+      "Campus Villa de Álvarez",
+      "Campus Manzanillo",
+      "Campus Tecomán"
+    ]
+  },
+  "fime": {
+    "nombre": "Facultad de Ingeniería Mecánica y Eléctrica",
+    "siglas": "FIME",
+    "campus": "Campus Coquimatlán (Coqui)",
+    "director_actual": "Dr. Walter Alexander Mata López",
+    "ex_directores": [
+      "Víctor Castillo",
+      "Dr. Víctor Manuel Castillo Espinosa"
+    ],
+    "carreras_oficiales": [
+      "ICI (Ingeniería en Computación Inteligente)",
+      "IME (Ingeniero Mecánico Electricista)",
+      "Mecatrónica (Ingeniería en Mecatrónica)",
+      "ISET (Ingeniería en Sistemas Electrónicos y Telecomunicaciones)"
+    ],
+    "aliases_carreras": [
+      "ici",
+      "computación inteligente",
+      "computacion inteligente",
+      "ime",
+      "mecánico electricista",
+      "mecanico electricista",
+      "mecatrónica",
+      "mecatronica",
+      "iset",
+      "sistemas eléctricos",
+      "sistemas electricos",
+      "sistemas electrónicos",
+      "sistemas electronicos",
+      "telecomunicaciones"
+    ],
+    "posgrados": [
+      "Maestría en Tecnologías de Internet (MTI)",
+      "Doctorado en Ciencias de la Ingeniería"
+    ]
+  },
+  "otras_carreras_udec": [
+    "arquitectura",
+    "medicina",
+    "derecho",
+    "psicología",
+    "psicologia",
+    "enfermería",
+    "enfermeria",
+    "contabilidad",
+    "administración",
+    "administracion",
+    "pedagogía",
+    "pedagogia",
+    "veterinaria",
+    "biología",
+    "biologia",
+    "comercio exterior",
+    "ingeniería civil",
+    "ingenieria civil",
+    "químico farmacéutico biólogo",
+    "quimico farmaceutico biologo",
+    "turismo",
+    "diseño gráfico",
+    "diseno grafico",
+    "economía",
+    "economia"
+  ]
+}

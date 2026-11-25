@@ -24,7 +24,7 @@
 
 | Total de Entradas | Temas Explorados | Estado del Sistema | Última Actualización |
 | :---: | :---: | :---: | :---: |
-| **10** | Configuración de Sistema, Planificación Curricular, Arquitectura Funcional, Modelado de Dominio, Base de Hechos, Documentación, Gestión de Repositorios, Interfaz de Usuario, Contrastación Fáctica con hechos.py, UI Nativa en Streamlit, Importación en Rutas OneDrive y Despliegue con Uvicorn | 🟢 Activo y Automatizado | 2026-10-10 18:39:40 -06:00 |
+| **15** | Configuración de Sistema, Planificación Curricular, Arquitectura Funcional, Modelado de Dominio, Base de Hechos, Documentación, Gestión de Repositorios, Interfaz de Usuario, Contrastación Fáctica, Separación Backend/Frontend, Versionado Git, Externalización JSON, Funciones Puras e Inmutabilidad en Backend, UI Streamlit Modular Nativa, Dockerización, Orquestación Multi-Servicio y Navegación de Directorios en CLI | 🟢 Activo y Automatizado | 2026-11-12 12:07:33 -06:00 |
 
 ---
 
@@ -314,5 +314,119 @@
   - **Tipo de Interacción:** Operación de Control de Versiones (DevOps & Git Workflow).
   - **Patrón de Aprendizaje Observado:** Cierre de ciclo iterativo y consolidación de cambios. El estudiante demuestra orden metodológico al sincronizar el repositorio remoto inmediatamente después de verificar la estabilidad local de los servicios y la arquitectura desacoplada.
   - **Sugerencia de Seguimiento:** Continuar con las pruebas de integración en vivo o el enriquecimiento de la lógica de evaluación funcional.
+
+---
+
+
+### 📝 Entrada #013: Refactorización Funcional de TrueShield: Externalización a JSON, Funciones Puras en Backend y UI Modular Nativa en Streamlit
+- **⏰ Timestamp:** `2026-11-12 11:35:00 -06:00`
+- **👤 Indicación del Estudiante:**
+  > *"Necesito actualizar el proyecto TrueShield siguiendo estas reglas de programación funcional:
+  > 1. Extrae todos los datos hardcodeados de backend/hechos.py a un nuevo archivo llamado backend/hechos.json y amplía la base de datos con más hechos verificados de la Universidad de Colima y la FIME.
+  > 2. En backend/hechos.py y backend/main.py, elimina el código suelto o variables globales mutables y convierte toda la lógica en funciones limpias (por ejemplo, una función para cargar el JSON, otra para validar hechos y otra para detectar sesgos).
+  > 3. En frontend/app.py, elimina estilos personalizados complejos para dejar los estilos nativos/por defecto de Streamlit, y organiza también la interfaz en funciones claras.
+  > Por favor, realiza estos cambios en los archivos y muéstrame qué modificaste."*
+
+- **🎯 Eje Temático:** Separación de Datos y Lógica, Principios de Inmutabilidad, Eliminación de Variables Globales Mutables, Funciones Puras con Transparencia Referencial, Composición Declarativa y Modularización Funcional de la Interfaz Gráfica.
+- **🤖 Respuesta y Material Generado:**
+  1. **Externalización y Expansión de Hechos (`backend/hechos.json`)**:
+     - Se extrajo toda la información institucional estática previamente hardcodeada en variables de Python hacia [`backend/hechos.json`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend/hechos.json).
+     - Se expandió la base de datos de hechos verificados (*Ground Truth*) incorporando:
+       - **Universidad de Colima**: Rector actual (Dr. Christian Jorge Torres Ortiz Zermeño), exrectores recientes, lema oficial ("Estudia, Lucha, Trabaja"), fecha de fundación (16 de septiembre de 1940), fundador, mascota oficial (Loros de la UdeC), Secretario General y sedes de campus (Campus Central, Campus Norte, Villa de Álvarez, Manzanillo, Tecomán).
+       - **FIME**: Carreras oficiales con nombres y siglas (ICI, IME, Mecatrónica, ISET), alias fonéticos y variantes sin acento, programas de posgrado (MTI, Doctorado en Ciencias de la Ingeniería), director actual (Dr. Walter Alexander Mata López), exdirectores y campus de residencia (Campus Coquimatlán).
+       - **Otras Carreras de la UdeC**: Catálogo ampliado para contrastar carreras no pertenecientes a la FIME (Medicina, Derecho, Psicología, Arquitectura, Enfermería, Pedagogía, etc.).
+  2. **Refactorización Funcional del Backend (`backend/hechos.py` y `backend/main.py`)**:
+     - **En [`backend/hechos.py`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend/hechos.py)**:
+       - Eliminación de todas las variables globales mutables a nivel de módulo (`HECHOS_VERIFICADOS`, `OTRAS_CARRERAS_UDEC`).
+       - Creación de la función pura `cargar_hechos(ruta_archivo)` decorada con `@lru_cache(maxsize=1)` para lectura determinista e inmutable.
+       - Descomposición modular de validaciones en funciones puras independientes: `validar_carreras_fime`, `validar_director_fime`, `validar_rector_udec`, `validar_campus_fime` y `validar_lema_udec`.
+       - Orquestador de orden superior `validar_hechos(texto, base_hechos)` que evalúa la tupla inmutable de validadores sin efectos secundarios.
+     - **En [`backend/main.py`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend/main.py)**:
+       - Eliminación de código procedural suelto de resolución de rutas, encapsulado en `_configurar_resolucion_modulos()`.
+       - Creación de `obtener_patrones_sesgo()` que retorna una tupla inmutable con reglas de sesgo de género, edad y nivel socioeconómico.
+       - Implementación de la función pura `detectar_sesgos(texto, reglas)` / `evaluar_sesgo_social(texto, reglas)`.
+       - Implementación de `combinar_evaluaciones(resultado_hechos, resultado_sesgo, texto_original)` con evaluación declarativa exhaustiva (`match-case`).
+       - Desacoplamiento total entre el núcleo funcional y el framework HTTP (FastAPI).
+  3. **Modularización y Estilos Nativos en Frontend (`frontend/app.py`)**:
+     - Eliminación total del bloque `<style>` de CSS inyectado (fondo magenta saturado y selectores forzados), restaurando la apariencia limpia, accesible y nativa de Streamlit.
+     - Reestructuración de la interfaz en funciones modulares con responsabilidad única:
+       - `configurar_interfaz()`: configuración de metadatos de la página.
+       - `inicializar_estado_sesion()`: gestión del estado de sesión sin efectos secundarios colaterales.
+       - `render_encabezado()`: presentación y banner informativo.
+       - `capturar_entrada_usuario()`: renderizado de widgets de entrada desacoplados de la lógica de negocio.
+       - `consultar_api_evaluacion(texto, url)`: función de comunicación HTTP con manejo funcional de errores de conexión.
+       - `render_resultado_evaluacion(datos)`: visualización de métricas, alertas y propuestas de corrección con componentes nativos (`st.metric`, `st.success`, `st.error`, `st.warning`).
+       - `render_pie_pagina()`: control de reinicio.
+       - `main()`: orquestador de flujo de ejecución.
+
+- **📊 Análisis del Proceso de Estudio:**
+  - **Tipo de Interacción:** Refactorización Arquitectónica & Adopción Estricta del Paradigma Funcional.
+  - **Patrón de Aprendizaje Observado:** Maduración en principios fundamentales de ingeniería funcional: el estudiante reconoce y remueve el acoplamiento derivado de constantes globales mutables, sustituyéndolas por fuentes de datos externas serializadas (JSON), funciones puras con paso explícito de dependencias e inmutabilidad estricta. Asimismo, valora la limpieza visual y la simplicidad técnica al sustituir CSS ad-hoc por componentes nativos modulares.
+  - **Sugerencia de Seguimiento:** Conectar este pipeline con el evaluador de tipos algebraicos inmutables definido en `filtro_ia/logica/datos.py` (`DictamenFinal`, `Asercion`, `InfraccionEtica`) para completar la integración entre capas.
+
+---
+
+
+### 📝 Entrada #014: Dockerización Completa de TrueShield y Orquestación con Docker Compose
+- **⏰ Timestamp:** `2026-11-12 11:45:06 -06:00`
+- **👤 Indicación del Estudiante:**
+  > *"Ahora necesito dockerizar el proyecto completo:
+  > 1. Crea un Dockerfile en /backend para levantar la API de FastAPI.
+  > 2. Crea un Dockerfile en /frontend para levantar la app de Streamlit.
+  > 3. Crea un docker-compose.yml en la raíz del proyecto que conecte ambos servicios correctamente.
+  > Verifica que las rutas al archivo hechos.json funcionen dentro del contenedor."*
+
+- **🎯 Eje Temático:** Contenedorización con Docker, Orquestación Multi-Servicio con Docker Compose, Resolución de Rutas Agnósticas al Entorno e Integración de Redes en Aplicaciones Funcionales Desacopladas.
+- **🤖 Respuesta y Material Generado:**
+  1. **Contenedorización del Backend (`backend/Dockerfile` y `backend/requirements.txt`)**:
+     - Se creó [`backend/requirements.txt`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend/requirements.txt) fijando dependencias mínimas requeridas (`fastapi`, `uvicorn[standard]`, `pydantic`).
+     - Se elaboró [`backend/Dockerfile`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend/Dockerfile) basado en `python:3.11-slim`, con variables de optimización (`PYTHONDONTWRITEBYTECODE=1`, `PYTHONUNBUFFERED=1`), instalación en capas cacheadas, healthcheck HTTP y comando de arranque `uvicorn main:app --host 0.0.0.0 --port 8000`.
+  2. **Contenedorización del Frontend (`frontend/Dockerfile` y `frontend/requirements.txt`)**:
+     - Se creó [`frontend/requirements.txt`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/frontend/requirements.txt) con dependencias (`streamlit`, `requests`).
+     - Se elaboró [`frontend/Dockerfile`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/frontend/Dockerfile) con `python:3.11-slim`, exponiendo el puerto `8501`, incorporando healthcheck en `/_stcore/health` y ejecutando Streamlit en modo headless sin telemetría.
+  3. **Orquestación Multi-Servicio (`docker-compose.yml`)**:
+     - Se creó [`docker-compose.yml`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/docker-compose.yml) configurando:
+       - Servicio `backend` en puerto `8000:8000` con variable de entorno `HECHOS_JSON_PATH=/app/hechos.json` y montaje opcional en solo lectura de `hechos.json`.
+       - Servicio `frontend` en puerto `8501:8501` conectado a la red bridge interna `trueshield-net` y configurado con la variable `BACKEND_URL=http://backend:8000/evaluar`.
+       - Resolución de DNS interna de Docker que permite la comunicación entre contenedores sin depender de `localhost` o `127.0.0.1`.
+  4. **Verificación de Rutas a `hechos.json` y Compatibilidad Dual**:
+     - Se actualizó [`backend/hechos.py`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend/hechos.py) en `obtener_ruta_hechos_predeterminada()` para dar prioridad a `HECHOS_JSON_PATH` si está definida, con fallback automático a la ruta relativa `Path(__file__).resolve().parent / "hechos.json"`.
+     - Se actualizó [`frontend/app.py`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/frontend/app.py) para resolver la URL del backend mediante `os.getenv("BACKEND_URL", "http://127.0.0.1:8000/evaluar")`, asegurando funcionamiento tanto dentro de contenedores como en ejecución local sin Docker.
+     - Se crearon los archivos `.dockerignore` en `backend/` y `frontend/` para evitar copiar artefactos temporales y cachés.
+     - Se actualizó [`README.md`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/README.md) con las instrucciones de despliegue mediante `docker compose up --build`.
+
+- **📊 Análisis del Proceso de Estudio:**
+  - **Tipo de Interacción:** Despliegue, Infraestructura como Código (IaC) & DevOps para Software Funcional.
+  - **Patrón de Aprendizaje Observado:** Comprensión holística del ciclo de vida del software. El estudiante lleva su arquitectura funcional desacoplada al estándar de la industria mediante contenedorización reproducible, reconociendo la importancia de parametrizar endpoints y rutas de archivos mediante variables de entorno en lugar de rutas absolutas o URLs fijas.
+  - **Sugerencia de Seguimiento:** Probar el despliegue ejecutando `docker compose up --build` una vez iniciado el motor de Docker o en un entorno compatible (ej. WSL2 / Docker Desktop).
+
+---
+
+
+### 📝 Entrada #015: Clarificación de Estructura de Directorios: Identificación de la Raíz del Proyecto para Despliegues
+- **⏰ Timestamp:** `2026-11-12 12:07:33 -06:00`
+- **👤 Indicación del Estudiante:**
+  > *"cual viene siendo la raíz?"*
+
+- **🎯 Eje Temático:** Navegación en Sistemas de Archivos y Terminal (CLI), Jerarquía de Directorios de Proyecto y Punto de Entrada para Herramientas de Orquestación (`docker compose`).
+- **🤖 Respuesta y Material Generado:**
+  1. **Definición de la Raíz del Proyecto**:
+     - La raíz corresponde al directorio principal donde reside todo el repositorio:  
+       `C:\Users\bh324\OneDrive\Datos adjuntos\Programaciòn funcional`
+  2. **Criterios de Identificación Visual y en Terminal**:
+     - Estar en la raíz significa ubicarse en la carpeta que contiene inmediatamente a:
+       - [`docker-compose.yml`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/docker-compose.yml)
+       - [`README.md`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/README.md)
+       - Las subcarpetas [`backend/`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/backend), [`frontend/`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/frontend), [`docs/`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/docs) y [`filtro_ia/`](file:///c:/Users/bh324/OneDrive/Datos%20adjuntos/Programaci%C3%B2n%20funcional/filtro_ia).
+  3. **Comandos de Verificación y Navegación**:
+     - Si la terminal se encuentra dentro de `backend/` o `frontend/`, subir un nivel con: `cd ..`
+     - Para ubicarse directamente desde cualquier lugar:  
+       `cd "C:\Users\bh324\OneDrive\Datos adjuntos\Programaciòn funcional"`
+     - Para comprobar que se está en la raíz: ejecutar `ls` o `dir` y verificar la presencia de `docker-compose.yml`.
+
+- **📊 Análisis del Proceso de Estudio:**
+  - **Tipo de Interacción:** Consulta Operativa de Entorno de Desarrollo y Navegación de Directorios.
+  - **Patrón de Aprendizaje Observado:** Búsqueda de precisión operativa. El estudiante se asegura de tener claridad topológica sobre el sistema de archivos antes de ejecutar instrucciones globales de infraestructura (`docker compose up`), previniendo errores comunes de contexto relativo de compilación (`context: ./backend`).
+  - **Sugerencia de Seguimiento:** Confirmar la ruta activa con `pwd` o `Get-Location` y proceder con la ejecución o validación de los servicios.
 
 ---
