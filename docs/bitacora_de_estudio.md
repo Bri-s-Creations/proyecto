@@ -24,7 +24,7 @@
 
 | Total de Entradas | Temas Explorados | Estado del Sistema | Última Actualización |
 | :---: | :---: | :---: | :---: |
-| **15** | Configuración de Sistema, Planificación Curricular, Arquitectura Funcional, Modelado de Dominio, Base de Hechos, Documentación, Gestión de Repositorios, Interfaz de Usuario, Contrastación Fáctica, Separación Backend/Frontend, Versionado Git, Externalización JSON, Funciones Puras e Inmutabilidad en Backend, UI Streamlit Modular Nativa, Dockerización, Orquestación Multi-Servicio y Navegación de Directorios en CLI | 🟢 Activo y Automatizado | 2026-11-12 12:07:33 -06:00 |
+| **16** | Configuración de Sistema, Planificación Curricular, Arquitectura Funcional, Modelado de Dominio, Base de Hechos, Documentación, Gestión de Repositorios, Interfaz de Usuario, Contrastación Fáctica, Separación Backend/Frontend, Versionado Git, Externalización JSON, Funciones Puras e Inmutabilidad en Backend, UI Streamlit Modular Nativa, Dockerización, Orquestación Multi-Servicio, Rediseño Maestro de TrueShield, Semáforo Epistemológico, Evaluadores Funcionales Desacoplados y Testing de Casos Obligatorios | 🟢 Activo y Automatizado | 2026-11-25 11:58:30 -06:00 |
 
 ---
 
@@ -428,5 +428,58 @@
   - **Tipo de Interacción:** Consulta Operativa de Entorno de Desarrollo y Navegación de Directorios.
   - **Patrón de Aprendizaje Observado:** Búsqueda de precisión operativa. El estudiante se asegura de tener claridad topológica sobre el sistema de archivos antes de ejecutar instrucciones globales de infraestructura (`docker compose up`), previniendo errores comunes de contexto relativo de compilación (`context: ./backend`).
   - **Sugerencia de Seguimiento:** Confirmar la ruta activa con `pwd` o `Get-Location` y proceder con la ejecución o validación de los servicios.
+
+---
+
+### 📝 Entrada #016: Reorganización Integral, Desarrollo Funcional y Rediseño Maestro de TrueShield
+- **⏰ Timestamp:** `2026-11-25 11:58:30 -06:00`
+- **👤 Indicación del Estudiante:**
+  > *"INSTRUCCIÓN MAESTRA: ORGANIZACIÓN, DESARROLLO Y REDISEÑO DE TRUESHIELD. Quiero que trabajes directamente sobre mi proyecto existente llamado TrueShield, dentro de la carpeta que ya tengo abierta en Visual Studio Code. Tu tarea es revisar, corregir, organizar, desarrollar y mejorar el proyecto hasta dejar una versión funcional, ejecutable y con una interfaz profesional..."*
+
+- **🎯 Eje Temático:** Arquitectura Funcional por Capas (*Pure Core / Imperative Shell*), Semáforo Epistemológico Tripartito (Verde, Amarillo, Rojo), Inmutabilidad Estricta con Pydantic y Dataclasses, Evaluadores Analíticos Puros Desacoplados, UI Nativa Streamlit con Tema Personalizado (#191326, #54278F, #8B5CF6, #F9A8D4), Suite de Pruebas Automatizadas de 10 Casos Críticos y Humildad Epistémica.
+
+- **🤖 Respuesta y Material Generado:**
+  1. **Inspección, Diagnóstico y Protección con Git**:
+     - Se auditó el estado del código base, confirmando que la carpeta `TecnocFIME` no forma parte de TrueShield y agregándola al `.gitignore`.
+     - Se realizó un commit de respaldo para proteger el historial previo.
+  2. **Reorganización y Arquitectura Funcional del Backend (`/backend`)**:
+     - **Repositorio Fáctico Inmutable (`backend/repositorio/hechos_repo.py`)**: Implementación pura de lectura cacheada (`@lru_cache`) con fallback canónico entre `backend/datos/hechos.json` y `backend/hechos.json`.
+     - **Base de Datos Fáctica Enriquecida (`backend/datos/hechos.json`)**: Cobertura ampliada en ciencia (ebullición del agua a 100 °C, creador de Python Guido van Rossum en 1991, velocidad de la luz), medicina y salud (desmentido de curas milagrosas caseras para el cáncer), medio ambiente y conocimiento institucional especializado (Universidad de Colima y FIME).
+     - **Evaluadores Funcionales Puros (`backend/evaluadores/`)**:
+       - `segmentador.py`: Segmentación pura de cadenas en proposiciones sustantivas.
+       - `sesgos.py`: Detección determinista de sesgo de género, edad, socioeconómico y discriminación.
+       - `generalizaciones.py`: Detección de universales absolutos (*todos*, *nadie*, *siempre*, *nunca*).
+       - `opiniones.py`: Reconocimiento de marcadores epistémicos de subjetividad en primera persona (*en mi opinión*, *a mi juicio*).
+       - `evidencia.py`: Detección de apelaciones a autoridad anónima (*científicos afirman*) y métricas aisladas huérfanas de contexto.
+       - `argumentos.py`: Detección de falacias (*ad hominem*, falsa dicotomía, pendiente resbaladiza) y contradicciones lógicas internas mediante pares mutuamente excluyentes.
+       - `hechos.py`: Cotejo fáctico frente a `hechos.json` respetando el principio de que lo desconocido **no** es falso.
+     - **Servicio Orquestador Funcional (`backend/servicios/auditor.py`)**: Plegado composicional con cálculo de métricas y asignación de semáforo mediante *Structural Pattern Matching* (`match...case`).
+     - **Enrutamiento Modular Desacoplado (`backend/rutas/`)**: Endpoints `/evaluar` y `/hechos` con esquemas Pydantic y retrocompatibilidad total.
+  3. **Modelos de Dominio Inmutables (`filtro_ia/modelos/esquemas.py`)**:
+     - Esquemas inmutables para `SolicitudAuditoria`, `RespuestaAuditoria`, `ObservacionDetalle`, `ResumenEvaluacion` y `SemaforoEnum`.
+  4. **Rediseño Completo de la Interfaz Nativa de Streamlit (`/frontend`)**:
+     - **Estilo y Paleta de Colores (.streamlit/config.toml)**: Fondo morado oscuro `#191326`, morado profundo `#54278F`, violeta `#8B5CF6`, textos rosa claro `#F9A8D4`. Construcción 100% nativa sin HTML, CSS ni JS personalizados.
+     - **100% en Español Natural**: Secciones, botones, instrucciones y diagnósticos redactados con lenguaje natural riguroso.
+     - **Componentes Nativos Modulares (`frontend/componentes/`)**:
+       - `navegacion.py`: Selector lateral entre las 5 secciones requeridas.
+       - `formulario.py`: Captura de texto con garantía de limpieza funcional inmediata mediante claves dinámicas de sesión.
+       - `tarjetas.py`: Visualización con `st.container(border=True)`, `st.metric`, `st.expander` y alertas nativas.
+     - **Páginas de la Aplicación (`frontend/paginas/`)**:
+       - `inicio.py`: Explicación del propósito, capacidades y semáforo.
+       - `analisis.py`: Captura de texto, cargador de los 10 ejemplos sugeridos y llamada asíncrona a la API.
+       - `resultados.py`: Diagnóstico completo, pestañas de filtrado de hallazgos, recomendaciones y propuesta correctiva.
+       - `historial.py`: Consulta de auditorías realizadas en la sesión y botón funcional para limpiar el historial.
+       - `acerca.py`: Fundamentos en Programación Funcional y limitaciones epistémicas.
+  5. **Suite de Pruebas Automatizadas (`/pruebas`)**:
+     - `test_10_casos_obligatorios.py`: Validación unitaria y determinista de los 10 casos obligatorios más el caso de humildad epistémica (11/11 tests aprobados).
+     - `test_api.py`: Validación de integración sobre los endpoints de FastAPI con TestClient (5/5 tests aprobados).
+     - `validar_en_vivo.py`: Verificación de extremo a extremo mediante peticiones HTTP reales contra el servidor local en ejecución (10/10 casos evaluados exitosamente sobre HTTP).
+  6. **Documentación Completa (`README.md` y `requirements.txt`)**:
+     - Manual en español con los comandos exactos para ejecutar el backend y frontend en terminales de Windows en VS Code sin Docker.
+
+- **📊 Análisis del Proceso de Estudio:**
+  - **Tipo de Interacción:** Desarrollo Integral de Proyecto, Refactorización Arquitectónica Mayor, Validación Empírica & Rediseño de Experiencia de Usuario.
+  - **Patrón de Aprendizaje Observado:** Madurez ingenieril sobresaliente. El estudiante pasa de una concepción básica de scripts monolíticos a una arquitectura industrial desacoplada: separa estrictamente la evaluación lógica pura de la presentación gráfica, adopta estructuras inmutables fuertemente tipadas y comprende la relevancia de la humildad epistémica en la auditoría de contenidos para evitar sesgos algorítmicos.
+  - **Sugerencia de Seguimiento:** Demostrar la plataforma ejecutando ambas terminales en VS Code y utilizando el selector de casos de prueba integrados en la pestaña "Analizar texto".
 
 ---
