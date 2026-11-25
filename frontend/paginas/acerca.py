@@ -6,51 +6,45 @@ import streamlit as st
 
 
 def render_pagina_acerca() -> None:
-    """Expone el objetivo, principios de diseño, arquitectura funcional y limitaciones."""
-    st.title("ℹ️ Acerca de TrueShield")
-    st.subheader("Auditoría Textual Crítica fundamentada en Programación Funcional")
+    """Expone de forma breve y visual el objetivo, principios de diseño y limitaciones."""
+    st.markdown("# 🛡️ Acerca de TrueShield")
+    st.markdown("### Detector de sesgos y alucinaciones")
+    st.markdown("✨ *«Analiza. Cuestiona. Comprueba.»*")
 
     with st.container(border=True):
-        st.markdown("### 🎯 Objetivo del Proyecto")
-        st.markdown(
-            "**TrueShield** no fue concebido como un chatbot generador de texto ni como un buscador sintáctico. "
-            "Su misión primordial es actuar como un **auditor crítico independiente** para textos de cualquier índole: "
-            "noticias, ensayos académicos, declaraciones institucionales, fragmentos informativos o respuestas elaboradas por modelos de lenguaje.\n\n"
-            "Ayuda al usuario a contrastar afirmaciones, detectar sesgos sutiles o manifiestos, identificar falacias "
-            "y demandar rigor en la evidencia."
+        st.markdown("#### 🎯 Propósito del Proyecto")
+        st.write(
+            "TrueShield es un motor analítico y crítico diseñado para auditar textos con rigor epistemológico. "
+            "No es un chatbot conversacional ni un buscador simple: evalúa textos generados por humanos o IA "
+            "para identificar sesgos cognitivos, afirmaciones dudosas y errores de razonamiento."
         )
 
-    col1, col2 = st.columns(2)
+    c1, c2 = st.columns(2)
 
-    with col1:
+    with c1:
         with st.container(border=True):
-            st.markdown("### 🧩 Principios de Programación Funcional")
+            st.markdown("#### 🧩 Programación Funcional")
             st.markdown(
-                "• **Funciones Puras:** Cada evaluador es determinista (la misma entrada produce siempre idéntica salida sin mutar variables externas).\n"
-                "• **Inmutabilidad:** Estructuras de datos inalterables (dataclasses frozen, tuplas y modelos Pydantic validados).\n"
-                "• **Separación I/O:** Estricto desacoplamiento entre el núcleo algorítmico analítico y el shell de entrada/salida (FastAPI / Streamlit).\n"
-                "• **Composición Declarativa:** Plegado y combinación de diagnósticos mediante operadores funcionales y *Pattern Matching* (`match...case`).\n"
-                "• **Ausencia de Estado Global Mutable:** Garantiza trazabilidad y confiabilidad en cada ejecución."
+                "• ⚡ **Funciones Puras:** Determinismo estricto sin efectos secundarios.\n"
+                "• 🔒 **Inmutabilidad:** Estructuras `frozen` y modelos validados.\n"
+                "• 🎯 **Pattern Matching:** Clasificación determinista con `match...case`.\n"
+                "• 🧱 **Separación I/O:** Núcleo analítico desacoplado de FastAPI y Streamlit."
             )
 
-    with col2:
+    with c2:
         with st.container(border=True):
-            st.markdown("### ⚖️ Rigor Epistemológico y Alcances")
+            st.markdown("#### ⚖️ Rigor Epistemológico")
             st.markdown(
-                "• **Humildad Epistémica:** Una afirmación desconocida **nunca** se clasifica como falsa simplemente porque no conste en la base fáctica local.\n"
-                "• **Semáforo no Dogmático:** El semáforo verde certifica que los métodos disponibles no encontraron inconsistencias; no finge una demostración científica infalible.\n"
-                "• **Sin Métricas Ficticias:** No se inventan porcentajes de confianza simulados.\n"
-                "• **Diferenciación Conceptual:** Distingue rigurosamente entre aserciones respaldadas, contradicciones, generalizaciones, opiniones subjetivas y necesidades de contexto."
+                "• 🛡️ **Humildad Epistémica:** Lo desconocido **no** se clasifica como falso.\n"
+                "• 🚦 **Semáforo No Dogmático:** La luz verde no certifica verdades absolutas.\n"
+                "• 📊 **Sin Métricas Simuladas:** No se inventan porcentajes artificiales.\n"
+                "• 📚 **Fuentes Contrastadas:** Cotejo frente a bases fácticas verificadas."
             )
 
     with st.container(border=True):
-        st.markdown("### 🌐 Temáticas y Cobertura Analítica")
+        st.markdown("#### 🌐 Ámbitos Temáticos Cubiertos")
         st.markdown(
-            "TrueShield opera sobre un espectro temático general que abarca:\n\n"
-            "• **Educación y Sociedad**\n"
-            "• **Ciencia y Tecnología**\n"
-            "• **Salud y Medicina (Detección de pseudoterapias peligrosas)**\n"
-            "• **Medio Ambiente y Consenso Climático**\n"
-            "• **Historia y Cultura**\n"
-            "• **Universidad de Colima y FIME (Facultad de Ingeniería Mecánica y Eléctrica como fuente especializada)**"
+            "`🏛️ Educación y Sociedad` • `🔬 Ciencia y Tecnología` • "
+            "`🏥 Salud y Medicina` • `🌍 Medio Ambiente` • "
+            "`🏛️ Universidad de Colima y FIME (Fuente Especializada)`"
         )

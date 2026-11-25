@@ -52,6 +52,10 @@ class ResumenEvaluacion(BaseModel):
     total_alertas_rojas: int = 0
     total_alertas_amarillas: int = 0
     total_respaldadas: int = 0
+    total_sesgos: int = 0
+    total_dudosas: int = 0
+    total_razonamiento: int = 0
+    total_fuentes: int = 0
 
 
 class SolicitudAuditoria(BaseModel):

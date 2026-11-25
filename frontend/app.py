@@ -56,11 +56,9 @@ def inicializar_estado_sesion() -> None:
 def enrutar_pagina(seccion: str) -> None:
     """Función despachadora pura para renderizar la página seleccionada."""
     match seccion:
-        case "Panel principal":
+        case "Panel principal" | "Analizar texto":
             render_pagina_inicio()
-        case "Analizar texto":
-            render_pagina_analisis()
-        case "Resultados del análisis":
+        case "Resultados detallados" | "Resultados del análisis":
             render_pagina_resultados()
         case "Historial de análisis":
             render_pagina_historial()

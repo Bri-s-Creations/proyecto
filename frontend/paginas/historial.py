@@ -7,26 +7,26 @@ import streamlit as st
 
 
 def render_pagina_historial() -> None:
-    """Permite consultar y gestionar el historial de auditorías de la sesión en curso."""
-    st.title("📜 Historial de análisis")
+    """Permite consultar de forma visual y rápida las auditorías previas de la sesión."""
+    st.markdown("# 📜 Historial de Análisis")
     st.caption("Registro de textos evaluados durante la sesión actual de trabajo.")
 
     historial: List[Dict[str, Any]] = st.session_state.get("historial_auditorias", [])
 
     if not historial:
         with st.container(border=True):
-            st.info("El historial de análisis se encuentra vacío.")
-            st.write("Las auditorías que realice durante esta sesión quedarán registradas aquí para su consulta.")
-            if st.button("Realizar una auditoría ➡️", type="primary"):
-                st.session_state["seccion_activa"] = "Analizar texto"
+            st.info("ℹ️ El historial de análisis se encuentra vacío.")
+            st.write("Las auditorías que realice durante la sesión se archivarán aquí para su consulta.")
+            if st.button("Realizar una auditoría en el Panel principal ➡️", type="primary"):
+                st.session_state["seccion_activa"] = "Panel principal"
                 st.rerun()
         return
 
-    col_total, col_limpiar = st.columns([3, 1])
-    with col_total:
-        st.write(f"**Total de análisis registrados:** {len(historial)}")
-    with col_limpiar:
-        if st.button("🧹 Limpiar historial", use_container_width=True, type="secondary"):
+    c_conteo, c_boton = st.columns([3, 1])
+    with c_conteo:
+        st.markdown(f"**Total de análisis registrados:** `{len(historial)}`")
+    with c_boton:
+        if st.button("🧹 Limpiar historial", use_container_width=True):
             st.session_state["historial_auditorias"] = []
             st.session_state["ultimo_resultado"] = None
             st.success("Historial reiniciado correctamente.")
@@ -34,23 +34,24 @@ def render_pagina_historial() -> None:
 
     st.divider()
 
-    for i, registro in enumerate(historial):
-        semaforo = registro.get("semaforo", "verde")
+    for i, reg in enumerate(historial):
+        semaforo = reg.get("semaforo", "verde")
         icono = "🟢" if semaforo == "verde" else "🟡" if semaforo == "amarillo" else "🔴"
-        fecha = registro.get("fecha_hora", "")
-        texto = registro.get("texto", "")
-        resumen = registro.get("resumen", "")
-        obs_total = registro.get("total_observaciones", 0)
+        fecha = reg.get("fecha_hora", "")
+        texto = reg.get("texto", "")
+        resumen = reg.get("resumen", "")
+        total_obs = reg.get("total_observaciones", 0)
 
-        titulo_tarjeta = f"{icono} Auditoría #{len(historial) - i}: {fecha} — {obs_total} hallazgo(s)"
+        resumen_texto = texto[:70] + ("..." if len(texto) > 70 else "")
+        titulo = f"{icono} #{len(historial) - i} | {fecha} | {total_obs} hallazgo(s) — *\"{resumen_texto}\"*"
 
-        with st.expander(titulo_tarjeta, expanded=(i == 0)):
+        with st.expander(titulo, expanded=(i == 0)):
             with st.container(border=True):
-                st.markdown(f"**Texto evaluado:**\n> *\"{texto}\"*")
+                st.markdown(f"**Texto auditado:**\n> *\"{texto}\"*")
                 st.write(f"**Diagnóstico:** {resumen}")
-                st.caption(f"Semáforo emitido: **{semaforo.upper()}**")
+                st.markdown(f"**Semáforo:** `{semaforo.upper()}`")
 
-                if st.button(f"Cargar en resultados detallados #{len(historial) - i}", key=f"btn_cargar_hist_{i}"):
-                    st.session_state["ultimo_resultado"] = registro.get("resultado_completo", {})
-                    st.session_state["seccion_activa"] = "Resultados del análisis"
+                if st.button(f"🔍 Cargar en resultados detallados #{len(historial) - i}", key=f"btn_hist_{i}"):
+                    st.session_state["ultimo_resultado"] = reg.get("resultado_completo", {})
+                    st.session_state["seccion_activa"] = "Resultados detallados"
                     st.rerun()

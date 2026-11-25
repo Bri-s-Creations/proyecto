@@ -7,8 +7,7 @@ import streamlit as st
 
 OPCIONES_NAVEGACION: Tuple[str, ...] = (
     "Panel principal",
-    "Analizar texto",
-    "Resultados del análisis",
+    "Resultados detallados",
     "Historial de análisis",
     "Acerca de TrueShield",
 )
@@ -16,27 +15,37 @@ OPCIONES_NAVEGACION: Tuple[str, ...] = (
 
 def render_navegacion() -> str:
     """
-    Renderiza la barra de navegación lateral utilizando exclusivamente componentes nativos.
-    Retorna la sección seleccionada.
+    Renderiza la barra de navegación lateral con identidad visual tecnológica,
+    iconos representativos y lema institucional.
     """
     with st.sidebar:
-        st.title("🛡️ TrueShield")
-        st.caption("Auditoría Textual y Verificación Fáctica")
+        st.markdown("## 🛡️ TrueShield")
+        st.caption("**Detector de sesgos y alucinaciones**")
+        st.markdown("✨ *«Analiza. Cuestiona. Comprueba.»*")
+
         st.divider()
+
+        seccion_actual = st.session_state.get("seccion_activa", "Panel principal")
+        indice_defecto = OPCIONES_NAVEGACION.index(seccion_actual) if seccion_actual in OPCIONES_NAVEGACION else 0
 
         seleccion = st.radio(
             label="Menú de Navegación:",
             options=OPCIONES_NAVEGACION,
-            index=OPCIONES_NAVEGACION.index(st.session_state.get("seccion_activa", "Panel principal")),
+            index=indice_defecto,
             key="selector_navegacion_radio"
         )
 
         st.divider()
-        st.info(
-            "💡 **Modo Operativo:**\n\n"
-            "• Programación Funcional\n"
-            "• Evaluación Heurística y Fáctica\n"
-            "• Semáforo Visual Determinista"
-        )
+
+        with st.container(border=True):
+            st.markdown("##### ⚙️ Estado del Sistema")
+            st.markdown(
+                "• 🛡️ **Protección:** Activa\n"
+                "• 🚦 **Semáforo:** Tricolor Dinámico\n"
+                "• ⚡ **Paradigma:** Funcional Puro\n"
+                "• 🔒 **Privacidad:** 100% Local"
+            )
+
+        st.caption("TrueShield v3.0 • Universidad de Colima (FIME)")
 
     return seleccion

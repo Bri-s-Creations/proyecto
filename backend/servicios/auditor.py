@@ -75,11 +75,32 @@ def calcular_metricas(observaciones: Tuple[ObservacionDetalle, ...]) -> ResumenE
         if obs.tipo == TipoObservacionEnum.INFORMACION_RESPALDADA.value
     )
 
+    # Conteo por categorías analíticas solicitadas para la interfaz
+    total_sesgos = sum(
+        1 for obs in observaciones
+        if any(term in obs.tipo for term in ("Sesgo", "Discriminatoria", "Generalización", "Estereotipo"))
+    )
+    total_dudosas = sum(
+        1 for obs in observaciones
+        if any(term in obs.tipo for term in ("Evidencia", "Contexto", "Opinión"))
+    )
+    total_razonamiento = sum(
+        1 for obs in observaciones
+        if any(term in obs.tipo for term in ("Contradicción", "Falacia"))
+    )
+    fuentes_unicas = {
+        f for obs in observaciones for f in obs.fuentes if f
+    }
+
     return ResumenEvaluacion(
         total_observaciones=len(observaciones),
         total_alertas_rojas=total_rojas,
         total_alertas_amarillas=total_amarillas,
         total_respaldadas=total_respaldadas,
+        total_sesgos=total_sesgos,
+        total_dudosas=total_dudosas,
+        total_razonamiento=total_razonamiento,
+        total_fuentes=len(fuentes_unicas)
     )
 
 
