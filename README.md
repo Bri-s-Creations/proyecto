@@ -54,7 +54,6 @@ Programación funcional/
 ├── backend/
 │   ├── main.py                    # Servidor principal FastAPI y resolución de rutas
 │   ├── hechos.py                  # Adaptador de compatibilidad fáctica
-│   ├── hechos.json                # Base fáctica institucional y general
 │   ├── datos/
 │   │   └── hechos.json            # Base canónica de conocimiento estructurado
 │   ├── evaluadores/               # Módulos analíticos funcionales puros
@@ -104,11 +103,7 @@ Programación funcional/
 │   ├── test_10_casos_obligatorios.py # Las 10 pruebas requeridas + humildad epistémica
 │   ├── test_api.py                # Pruebas de integración HTTP sobre endpoints FastAPI
 │   └── validar_en_vivo.py         # Script de verificación en vivo sobre HTTP
-├── docs/                          # Documentación institucional y bitácora
-│   ├── AGENTS.md                  # Reglas del asistente
-│   └── bitacora_de_estudio.md     # Bitácora continua de estudio y metacognición
 ├── requirements.txt               # Dependencias consolidadas del proyecto
-├── docker-compose.yml             # Orquestador Docker (opcional, no requerido en local)
 ├── .gitignore                     # Exclusiones de Git
 └── README.md                      # Manual completo y especificación
 ```
