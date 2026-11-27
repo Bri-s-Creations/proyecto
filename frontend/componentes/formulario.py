@@ -65,7 +65,8 @@ def render_formulario_entrada() -> Tuple[str, bool, bool]:
 
 
 def limpiar_formulario() -> None:
-    """Efecto funcional puro de reinicio del estado del formulario."""
+    """Efecto funcional puro de reinicio del estado del formulario y de los resultados."""
     st.session_state.contador_limpieza += 1
     st.session_state.texto_precargado = ""
+    st.session_state.ultimo_resultado = None
     st.rerun()

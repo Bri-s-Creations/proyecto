@@ -23,16 +23,15 @@ _configurar_resolucion_rutas()
 import streamlit as st
 from frontend.componentes.navegacion import render_navegacion
 from frontend.paginas.acerca import render_pagina_acerca
-from frontend.paginas.analisis import render_pagina_analisis
 from frontend.paginas.historial import render_pagina_historial
 from frontend.paginas.inicio import render_pagina_inicio
-from frontend.paginas.resultados import render_pagina_resultados
+from frontend.paginas.portada import render_pagina_portada
 
 
 def configurar_interfaz() -> None:
     """Configura los metadatos y disposición de la aplicación."""
     st.set_page_config(
-        page_title="TrueShield - Auditoría Textual y Verificación Fáctica",
+        page_title="TrueShield - Detector de sesgos y alucinaciones",
         page_icon="🛡️",
         layout="wide",
         initial_sidebar_state="expanded"
@@ -42,7 +41,7 @@ def configurar_interfaz() -> None:
 def inicializar_estado_sesion() -> None:
     """Inicializa de forma pura e inmutable las variables requeridas en la sesión."""
     valores_predeterminados = {
-        "seccion_activa": "Panel principal",
+        "seccion_activa": "Portada de bienvenida",
         "historial_auditorias": [],
         "ultimo_resultado": None,
         "contador_limpieza": 0,
@@ -56,16 +55,16 @@ def inicializar_estado_sesion() -> None:
 def enrutar_pagina(seccion: str) -> None:
     """Función despachadora pura para renderizar la página seleccionada."""
     match seccion:
+        case "Portada de bienvenida":
+            render_pagina_portada()
         case "Panel principal" | "Analizar texto":
             render_pagina_inicio()
-        case "Resultados detallados" | "Resultados del análisis":
-            render_pagina_resultados()
         case "Historial de análisis":
             render_pagina_historial()
         case "Acerca de TrueShield":
             render_pagina_acerca()
         case _:
-            render_pagina_inicio()
+            render_pagina_portada()
 
 
 def main() -> None:
@@ -74,9 +73,7 @@ def main() -> None:
     inicializar_estado_sesion()
 
     seccion_seleccionada = render_navegacion()
-    st.session_state["seccion_activa"] = seccion_seleccionada
-
-    enrutar_pagina(seccion_seleccionada)
+    enrutar_pagina(st.session_state.get("seccion_activa", seccion_seleccionada))
 
 
 if __name__ == "__main__":

@@ -1,16 +1,21 @@
 """
-Pantalla Principal de TrueShield (Panel Principal).
+Pantalla Principal de TrueShield (Panel Principal de Análisis).
 
-Destaca:
-- Logotipo y escudo de TrueShield.
-- Título: TrueShield
-- Subtítulo: Detector de sesgos y alucinaciones
+Implementa:
+- Logotipo oficial y escudo.
+- Título: TrueShield.
+- Subtítulo: Detector de sesgos y alucinaciones.
 - Frase principal: «Analiza. Cuestiona. Comprueba.»
-- Descripción: Identifica prejuicios, información dudosa y errores en textos generados por personas o inteligencia artificial.
-- El cuadro de texto como elemento principal de la pantalla.
-- Botón destacado: Analizar texto.
-- Semáforo visual con sus tres luces (roja, amarilla y verde).
-- Métricas: Sesgos, Afirmaciones dudosas, Errores de razonamiento y Fuentes disponibles.
+- Área para introducir texto.
+- Botones destacados: «Analizar texto» y «Limpiar texto».
+- Semáforo visual tricolor con sus tres luces (roja, amarilla y verde).
+- Cinco tarjetas independientes con colores diferenciados visibles en el panel:
+  1. Sesgos (Violeta)
+  2. Afirmaciones dudosas (Amarillo/Ámbar)
+  3. Errores de razonamiento (Rosa/Rojo)
+  4. Afirmaciones verificadas (Verde/Azul)
+  5. Texto corregido (Lavanda/Morado)
+- Visualización interactiva previa (explicaciones) y posterior (resultados reales).
 """
 
 from datetime import datetime
@@ -19,15 +24,12 @@ from typing import Any, Dict, Optional
 import requests
 import streamlit as st
 from frontend.componentes.formulario import limpiar_formulario, render_formulario_entrada
+from frontend.componentes.logo import render_logo
 from frontend.componentes.tarjetas import (
-    render_detalle_observacion,
-    render_fuentes_consultadas,
-    render_lista_recomendaciones,
-    render_metricas_resumen,
+    render_cinco_tarjetas,
     render_semaforo_visual,
 )
 
-URL_BACKEND = os.getenv("BACKEND_URL", "http://127.0.0.1:8000/evaluar")
 
 EJEMPLOS_PRUEBA = {
     "🟢 1. Texto neutral": "El agua hierve a 100 grados Celsius a nivel del mar bajo una presión estándar de una atmósfera.",
@@ -45,6 +47,8 @@ EJEMPLOS_PRUEBA = {
 
 def consultar_api_evaluacion(texto: str) -> Optional[Dict[str, Any]]:
     """Función de comunicación desacoplada con el backend de FastAPI."""
+    URL_BACKEND = os.getenv("BACKEND_URL", "http://127.0.0.1:8001/evaluar")
+
     try:
         respuesta = requests.post(
             URL_BACKEND,
@@ -59,7 +63,7 @@ def consultar_api_evaluacion(texto: str) -> Optional[Dict[str, Any]]:
         st.error(
             "⚠️ No se pudo conectar con el servidor backend.\n\n"
             "Asegúrese de que el servidor FastAPI esté iniciado en una terminal ejecutando:\n"
-            "`python -m uvicorn backend.main:app --reload --port 8000`"
+            "python -m uvicorn backend.main:app --reload --port 8001"
         )
         return None
     except Exception as ex:
@@ -68,40 +72,39 @@ def consultar_api_evaluacion(texto: str) -> Optional[Dict[str, Any]]:
 
 
 def render_pagina_inicio() -> None:
-    """Renderiza la pantalla principal tecnológica con el cuadro de texto como protagonista."""
-    # 1. Identidad institucional destacada
-    st.markdown("# 🛡️ TrueShield")
-    st.markdown("### Detector de sesgos y alucinaciones")
+    """Renderiza el panel de análisis principal de TrueShield."""
+    # 1. Encabezado con identidad visual e integración del logo
+    col_logo, col_titulo, col_volver = st.columns([1, 4, 1.5], vertical_alignment="center")
 
-    with st.container(border=True):
-        c_frase, c_tags = st.columns([2, 1])
-        with c_frase:
-            st.markdown("#### ✨ *«Analiza. Cuestiona. Comprueba.»*")
-            st.caption(
-                "Identifica prejuicios, información dudosa y errores en textos "
-                "generados por personas o inteligencia artificial."
-            )
-        with c_tags:
-            st.markdown(
-                "🛡️ `Seguridad Epistémica`\n\n"
-                "⚖️ `Auditoría Crítica`\n\n"
-                "🚦 `Semáforo Tricolor`"
-            )
+    with col_logo:
+        render_logo(ancho=90)
 
-    # 2. Selector de ejemplos rápidos con personalidad
-    with st.expander("📂 Cargar ejemplos de prueba rápida (1 clic)", expanded=False):
-        st.caption("Seleccione cualquiera de los casos obligatorios para probar el análisis en tiempo real:")
+    with col_titulo:
+        st.markdown("## TrueShield")
+        st.caption("🛡️ **Detector de sesgos y alucinaciones** • ✨ *«Analiza. Cuestiona. Comprueba.»*")
+
+    with col_volver:
+        if st.button("🚪 Portada", use_container_width=True, help="Volver a la portada de bienvenida"):
+            st.session_state["seccion_activa"] = "Portada de bienvenida"
+            st.rerun()
+
+    st.divider()
+
+    # 2. Selector de ejemplos rápidos de prueba (10 casos obligatorios)
+    with st.expander("📂 Cargar ejemplos de prueba rápida (10 casos de prueba)", expanded=False):
+        st.caption("Seleccione cualquiera de los casos oficiales para probar la evaluación fáctica en tiempo real:")
         seleccion = st.selectbox(
             "Seleccionar caso:",
-            options=["-- Elija un ejemplo de prueba --"] + list(EJEMPLOS_PRUEBA.keys()),
+            options=["-- Seleccione un caso de prueba --"] + list(EJEMPLOS_PRUEBA.keys()),
             label_visibility="collapsed"
         )
-        if seleccion != "-- Elija un ejemplo de prueba --":
+        if seleccion != "-- Seleccione un caso de prueba --":
             if st.button("Cargar texto seleccionado"):
                 st.session_state.texto_precargado = EJEMPLOS_PRUEBA[seleccion]
+                st.session_state.ultimo_resultado = None
                 st.rerun()
 
-    # 3. El cuadro de texto como elemento principal
+    # 3. Formulario de captura y botones de acción
     texto_ingresado, click_analizar, click_limpiar = render_formulario_entrada()
 
     if click_limpiar:
@@ -132,45 +135,20 @@ def render_pagina_inicio() -> None:
                     st.session_state["historial_auditorias"].insert(0, registro)
                     st.success("✅ ¡Auditoría completada exitosamente!")
 
-    # 4. Resultados visuales inmediatos si existe una evaluación
-    if "ultimo_resultado" in st.session_state and st.session_state["ultimo_resultado"]:
-        res = st.session_state["ultimo_resultado"]
-        observaciones = res.get("observaciones", [])
-        metricas = res.get("resumen_metricas", {})
-
-        st.divider()
-        st.markdown("### 📊 Resultados del Análisis")
-
-        # Semáforo con sus tres luces
+    # 4. Semáforo visual con sus tres luces (activo si hay resultado, en reposo si no)
+    resultado_actual = st.session_state.get("ultimo_resultado")
+    if resultado_actual:
         render_semaforo_visual(
-            semaforo=res.get("semaforo", "verde"),
-            resumen=res.get("resumen_general", ""),
-            explicacion=res.get("explicacion_semaforo", "")
+            semaforo=resultado_actual.get("semaforo", "verde"),
+            resumen=resultado_actual.get("resumen_general", ""),
+            explicacion=resultado_actual.get("explicacion_semaforo", "")
+        )
+    else:
+        render_semaforo_visual(
+            semaforo=None,
+            resumen="",
+            explicacion=""
         )
 
-        # Indicadores cuantitativos solicitados
-        render_metricas_resumen(metricas, observaciones)
-
-        # Observaciones importantes en tarjetas compactas
-        if observaciones:
-            st.markdown("##### 🔍 Observaciones Destacadas")
-            for idx, obs in enumerate(observaciones):
-                render_detalle_observacion(obs, idx)
-        else:
-            st.success("✨ **Sin observaciones críticas:** El texto mantiene neutralidad y consistencia según las fuentes y métodos disponibles.")
-
-        # Fuentes consultadas
-        fuentes_disponibles = list({f for o in observaciones for f in o.get("fuentes", []) if f})
-        if fuentes_disponibles:
-            render_fuentes_consultadas(fuentes_disponibles)
-
-        # Recomendaciones
-        recomendaciones = res.get("recomendaciones", [])
-        if recomendaciones:
-            render_lista_recomendaciones(recomendaciones)
-
-        col_ir, _ = st.columns([2, 2])
-        with col_ir:
-            if st.button("Ver informe detallado completo ➡️", use_container_width=True):
-                st.session_state["seccion_activa"] = "Resultados detallados"
-                st.rerun()
+    # 5. Las Cinco Tarjetas de Resultados (visibles directamente en el panel con sus colores)
+    render_cinco_tarjetas(resultado_actual)

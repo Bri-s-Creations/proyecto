@@ -51,7 +51,8 @@ def render_pagina_historial() -> None:
                 st.write(f"**Diagnóstico:** {resumen}")
                 st.markdown(f"**Semáforo:** `{semaforo.upper()}`")
 
-                if st.button(f"🔍 Cargar en resultados detallados #{len(historial) - i}", key=f"btn_hist_{i}"):
+                if st.button(f"🔍 Cargar en panel principal #{len(historial) - i}", key=f"btn_hist_{i}"):
                     st.session_state["ultimo_resultado"] = reg.get("resultado_completo", {})
-                    st.session_state["seccion_activa"] = "Resultados detallados"
+                    st.session_state["texto_precargado"] = reg.get("texto", "")
+                    st.session_state["seccion_activa"] = "Panel principal"
                     st.rerun()

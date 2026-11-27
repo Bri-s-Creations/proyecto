@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente Violeta a Lavanda -->
+    <linearGradient id="gradVioletaLavanda" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#C4B5FD" />
+    </linearGradient>
+
+    <!-- Gradiente Rosa a Violeta -->
+    <linearGradient id="gradRosaVioleta" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EC4899" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#F9A8D4" />
+    </linearGradient>
+
+    <!-- Gradiente Escudo Fondo -->
+    <linearGradient id="gradFondoEscudo" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#241B35" />
+      <stop offset="100%" stop-color="#191326" />
+    </linearGradient>
+
+    <!-- Gradiente Lupa y Brillos -->
+    <linearGradient id="gradLupa" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9A8D4" />
+      <stop offset="50%" stop-color="#EC4899" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+
+    <!-- Sombra Glow Suave -->
+    <filter id="glowFiltro" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- 1. BASE GEOMÉTRICA DEL ESCUDO (Shield Base) -->
+  <polygon points="120,20 196,44 186,146 120,214 54,146 44,44" 
+           fill="url(#gradFondoEscudo)" 
+           stroke="url(#gradVioletaLavanda)" 
+           stroke-width="3" 
+           stroke-linejoin="round" />
+
+  <!-- Faceta Interior Izquierda del Escudo -->
+  <polygon points="120,26 50,48 58,142 120,206" 
+           fill="#54278F" 
+           fill-opacity="0.25" />
+
+  <!-- Faceta Interior Derecha del Escudo -->
+  <polygon points="120,26 190,48 182,142 120,206" 
+           fill="#8B5CF6" 
+           fill-opacity="0.12" />
+
+  <!-- 2. DETALLE GEOMÉTRICO "T" (Barra Superior y Columna) -->
+  <!-- Barra superior de la 'T' -->
+  <path d="M 68 56 L 172 56 L 164 68 L 76 68 Z" 
+        fill="url(#gradVioletaLavanda)" 
+        opacity="0.9" />
+
+  <!-- Columna central superior de la 'T' -->
+  <path d="M 115 68 L 125 68 L 125 106 L 115 106 Z" 
+        fill="url(#gradVioletaLavanda)" 
+        opacity="0.8" />
+
+  <!-- 3. DETALLE GEOMÉTRICO "S" (Curva Cibernética Interconectada) -->
+  <path d="M 160 80 C 130 76 100 86 102 108 C 104 126 138 126 138 144 C 138 160 114 166 94 158" 
+        fill="none" 
+        stroke="url(#gradRosaVioleta)" 
+        stroke-width="4.5" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        opacity="0.9" />
+
+  <!-- 4. LUPA INTEGRADA (Magnifying Glass Lens & Handle) -->
+  <!-- Lente Circular -->
+  <circle cx="120" cy="125" r="38" 
+          fill="#191326" 
+          fill-opacity="0.4"
+          stroke="url(#gradLupa)" 
+          stroke-width="4.5" 
+          filter="url(#glowFiltro)" />
+
+  <!-- Aro interior de la lente -->
+  <circle cx="120" cy="125" r="31" 
+          fill="none" 
+          stroke="#C4B5FD" 
+          stroke-width="1.5" 
+          stroke-dasharray="4 3" 
+          opacity="0.6" />
+
+  <!-- Reflejo curvo del cristal de la lente -->
+  <path d="M 100 108 A 26 26 0 0 1 142 108" 
+        fill="none" 
+        stroke="#FFFFFF" 
+        stroke-width="2" 
+        stroke-linecap="round" 
+        opacity="0.6" />
+
+  <!-- Cruz central de enfoque y análisis crítico -->
+  <line x1="120" y1="117" x2="120" y2="133" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="112" y1="125" x2="128" y2="125" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Mango de la lupa integrado geométricamente al escudo -->
+  <path d="M 148 152 L 178 184 L 170 192 L 140 160 Z" 
+        fill="url(#gradRosaVioleta)" 
+        stroke="#54278F" 
+        stroke-width="1.5" />
+  <circle cx="174" cy="188" r="3.5" fill="#C4B5FD" />
+
+  <!-- 5. DETALLES TECNOLÓGICOS (Nodos y Puntos de Verificación) -->
+  <circle cx="120" cy="20" r="3" fill="#C4B5FD" />
+  <circle cx="196" cy="44" r="3" fill="#EC4899" />
+  <circle cx="44" cy="44" r="3" fill="#8B5CF6" />
+  <circle cx="120" cy="214" r="3.5" fill="#F9A8D4" />
+</svg>

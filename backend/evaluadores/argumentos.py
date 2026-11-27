@@ -1,8 +1,11 @@
 """
 Evaluador Funcional de Calidad Argumentativa, Falacias y Coherencia Lógica.
 
-Detecta falacias comunes (ad hominem, falsa dicotomía, pendiente resbaladiza)
-y contradicciones lógicas internas dentro del mismo texto.
+Detecta:
+- Falacias de Falsa Causa y Conclusiones No Justificadas (Non Sequitur).
+- Falacias de Ataque Personal (Ad Hominem).
+- Falsa Dicotomía y Pendiente Resbaladiza.
+- Contradicciones lógicas internas dentro del mismo texto.
 """
 
 import re
@@ -18,7 +21,21 @@ def detectar_falacias(fragmento: str) -> Tuple[ObservacionDetalle, ...]:
 
     patrones_falacias = (
         {
+            "nombre": "Falacia de Falsa Causa / Conclusión No Justificada (Non Sequitur)",
+            "severidad": "Alta",
+            "patrones": (
+                r"\b(por\s+eso|por\s+lo\s+tanto|en\s+consecuencia|de\s+ah[ií]\s+que),?\s+(las\s+empresas|los\s+empleadores|la\s+sociedad|las\s+instituciones)?\s*(deber[ií]an|tienen\s+que|deben)\s+(evitar\s+contratar|excluir|rechazar|despedir|discriminar|negar\s+el\s+acceso)\b",
+                r"\b(por\s+eso|por\s+lo\s+tanto|en\s+consecuencia),?\s+deber[ií]an\s+evitar\s+contratar\b",
+                r"\b(la\s+causa\s+de\s+todos\s+los\s+males\s+es|por\s+culpa\s+exclusiva\s+de)\s+\w+\b",
+                r"\bdemuestra\s+claramente\s+que\s+no\s+deben\s+ser\s+contratados\b",
+            ),
+            "explicacion": "Se deduce una conclusión o recomendación discriminatoria/lesiva (Non Sequitur) a partir de premisas no demostradas o generalizaciones sesgadas, asumiendo una relación causal injustificada.",
+            "motivo": "Salto inferencial inválido entre una premisa cuestionable y una conclusión prescriptiva categórica.",
+            "sugerencia": "Sustente la conclusión mediante argumentos lógicos válidos y evidencia empírica contrastada, evitando derivar prohibiciones o exclusiones a partir de prejuicios."
+        },
+        {
             "nombre": "Falacia Ad Hominem",
+            "severidad": "Media",
             "patrones": (
                 r"\bno\s+le\s+hagan\s+caso\s+porque\s+(es\s+un|carece\s+de)\b",
                 r"\bdescalificable\s+porque\s+su\s+vida\s+privada\b",
@@ -31,6 +48,7 @@ def detectar_falacias(fragmento: str) -> Tuple[ObservacionDetalle, ...]:
         },
         {
             "nombre": "Falacia de Falsa Dicotomía",
+            "severidad": "Media",
             "patrones": (
                 r"\bo\s+(est[aá]s|est[aá]n)\s+(con\s+nosotros|conmigo)\s+o\s+(est[aá]s|est[aá]n)\s+en\s+contra\b",
                 r"\bo\s+se\s+acepta\s+esto\s+o\s+(se\s+destruye|se\s+acaba)\b",
@@ -42,6 +60,7 @@ def detectar_falacias(fragmento: str) -> Tuple[ObservacionDetalle, ...]:
         },
         {
             "nombre": "Falacia de Pendiente Resbaladiza",
+            "severidad": "Media",
             "patrones": (
                 r"\bsi\s+permitimos\s+\w+,?\s+inevitablemente\s+(se\s+destruir[aá]|llevar[aá]\s+al\s+colapso)\b",
                 r"\bsi\s+se\s+aprueba\s+\w+,?\s+ser[aá]\s+el\s+fin\s+de\s+toda\b",
@@ -59,7 +78,7 @@ def detectar_falacias(fragmento: str) -> Tuple[ObservacionDetalle, ...]:
                     ObservacionDetalle(
                         fragmento=fragmento_limpio,
                         tipo=TipoObservacionEnum.FALACIA.value,
-                        nivel_severidad="Media",
+                        nivel_severidad=regla["severidad"],
                         explicacion=regla["explicacion"],
                         motivo=regla["motivo"],
                         evidencia=f"Detección de esquema argumentativo inválido: {regla['nombre']}.",
@@ -101,6 +120,12 @@ def detectar_contradicciones_internas(
             (r"\bla\s+mayor[ií]a\s+reprob[oó]\b", r"\bhubo\s+muchos\s+reprobados\b"),
             "Inconsistencia cuantitativa: se afirma que la totalidad aprobó pero se sostiene también que la mayoría reprobó.",
             "Incompatibilidad de conjuntos cuantitativos."
+        ),
+        (
+            (r"\bel\s+sistema\s+es\s+100%\s+infalible\b", r"\bnunca\s+falla\b"),
+            (r"\bpresenta\s+errores\s+frecuentes\b", r"\bsuele\s+fallar\b"),
+            "Inconsistencia de fiabilidad: se califica el sistema como infalible pero se reportan fallas frecuentes.",
+            "Juicios contradictorios sobre fiabilidad operativa."
         )
     )
 

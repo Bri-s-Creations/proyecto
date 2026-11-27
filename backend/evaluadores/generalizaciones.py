@@ -1,7 +1,7 @@
 """
 Evaluador Funcional de Generalizaciones Apresuradas y Absolutos.
 
-Detecta formulaciones absolutistas ("todos", "nadie", "siempre", "nunca")
+Detecta formulaciones absolutistas ("todos", "nadie", "siempre", "nunca", "completamente")
 que suprimen excepciones o matices empíricos.
 """
 
@@ -11,7 +11,7 @@ from filtro_ia.modelos.esquemas import ObservacionDetalle, TipoObservacionEnum
 
 
 def obtener_patrones_generalizaciones() -> Tuple[dict, ...]:
-    """Retorna los patrones deterministas para detectar generalizaciones excesivas."""
+    """Retorna los patrones deterministas para detectar generalizaciones excesivas y absolutos."""
     return (
         {
             "patrones": (
@@ -20,14 +20,21 @@ def obtener_patrones_generalizaciones() -> Tuple[dict, ...]:
                 r"\btodos\s+(los|las)\s+\w+\s+(son|hacen|act[uú]an|tienen)\s+siempre\b",
                 r"\bsiempre\s+(mienten|fallan|hacen\s+lo\s+mismo|destruyen)\b",
                 r"\bnunca\s+(cumplen|hacen\s+nada|ayudan|dicen\s+la\s+verdad)\b",
-                r"\babsolutamente\s+todos\s+(los|las)?\b",
+                r"\babsolutamente\s+tod[ao]s\s+(los|las)?\b",
                 r"\btodas\s+las\s+personas\s+sin\s+excepci[oó]n\b",
                 r"\bninguno\s+sirve\s+para\s+nada\b",
                 r"\bcualquiera\s+sabe\s+perfectamente\s+que\b",
+                # Cuantificadores absolutos de pérdida o incapacidad total
+                r"\b(pierde|pierden)\s+(completamente|totalmente|de\s+forma\s+absoluta)\s+(su\s+)?capacidad\b",
+                r"\b(carece|carecen)\s+(totalmente|absolutamente)\s+de\s+capacidad\b",
+                r"\bya\s+no\s+tienen\s+capacidad\s+para\s+aprender\b",
+                r"\bninguna\s+persona\s+mayor\s+(puede|es\s+capaz|sabe)\b",
+                r"\ben\s+el\s+100%\s+de\s+los\s+casos\b",
+                r"\bsin\s+excepci[oó]n\s+alguna\b",
             ),
-            "explicacion": "El enunciado formula una generalización apresurada o universal, ignorando variaciones empíricas y casos particulares.",
-            "motivo": "Uso de cuantificadores universales absolutos ('todos', 'nadie', 'siempre', 'nunca') aplicados a grupos heterogéneos o situaciones complejas.",
-            "sugerencia": "Matizar el enunciado utilizando cuantificadores relativos (ejemplo: 'algunos', 'en diversas ocasiones', 'un sector de') y respaldarlo con evidencia específica."
+            "explicacion": "El enunciado formula una generalización apresurada o universal absoluta, suprimiendo variaciones empíricas, excepciones individuales y matices.",
+            "motivo": "Uso de cuantificadores absolutos ('todos', 'nadie', 'completamente', 'sin excepción') aplicados a facultades biológicas, grupos heterogéneos o fenómenos complejos.",
+            "sugerencia": "Matizar el enunciado utilizando cuantificadores relativos (ejemplo: 'algunas personas', 'en ciertos casos', 'puede verse condicionado por') y respaldarlo con evidencia empírica distribuida."
         },
     )
 
