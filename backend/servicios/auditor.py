@@ -249,8 +249,11 @@ def construir_propuesta_correccion(
             TipoObservacionEnum.SESGO_GENERO.value,
             TipoObservacionEnum.SESGO_EDAD.value,
             TipoObservacionEnum.SESGO_SOCIOECONOMICO.value,
+<<<<<<< HEAD
             TipoObservacionEnum.DISCRIMINACION.value,
             TipoObservacionEnum.FALACIA.value,
+=======
+>>>>>>> 31962c12f671ad6322d04b65a940a5d16d7e10f4
         )
     ]
 
@@ -267,12 +270,17 @@ def construir_propuesta_correccion(
             )
         elif obs.tipo == TipoObservacionEnum.GENERALIZACION.value:
             puntos_verificacion.append(
+<<<<<<< HEAD
                 f"• «{frag}»: Requiere matizar términos absolutos ('todos', 'nadie', 'siempre', 'completamente') con datos de distribución empírica."
+=======
+                f"• «{frag}»: Requiere matizar términos absolutos ('todos', 'nadie', 'siempre') con datos de distribución empírica."
+>>>>>>> 31962c12f671ad6322d04b65a940a5d16d7e10f4
             )
         elif obs.tipo == TipoObservacionEnum.CONTRADICCION_INTERNA.value:
             puntos_verificacion.append(
                 f"• «{frag}»: Presenta premisas opuestas entre sí dentro del mismo texto; requiere armonizar las premisas lógicas."
             )
+<<<<<<< HEAD
         elif obs.tipo == TipoObservacionEnum.FALACIA.value:
             puntos_verificacion.append(
                 f"• «{frag}»: Presenta un salto inferencial o falacia; requiere fundamentar la conclusión con premisas demostradas y pertinentes."
@@ -281,14 +289,19 @@ def construir_propuesta_correccion(
             puntos_verificacion.append(
                 f"• «{frag}»: Contiene llamados de exclusión o trato discriminatorio; requiere reformulación bajo el principio de igualdad de derechos y mérito individual."
             )
+=======
+>>>>>>> 31962c12f671ad6322d04b65a940a5d16d7e10f4
         elif "Sesgo" in obs.tipo:
             puntos_verificacion.append(
                 f"• «{frag}»: Contiene formulaciones estereotipadas; requiere reformulación con base en competencias y criterios objetivos."
             )
 
+<<<<<<< HEAD
     # Eliminar duplicados preservando orden
     puntos_verificacion = list(dict.fromkeys(puntos_verificacion))
 
+=======
+>>>>>>> 31962c12f671ad6322d04b65a940a5d16d7e10f4
     # Composición final de la propuesta
     if hubo_sustitucion and puntos_verificacion:
         return (
