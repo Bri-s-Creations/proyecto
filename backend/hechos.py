@@ -20,7 +20,8 @@ def cargar_hechos(ruta_archivo: Optional[Any] = None) -> Dict[str, Any]:
 def validar_hechos(texto: str, base_hechos: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     Función de compatibilidad con versiones anteriores:
-    Retorna un diccionario indicando si hay contradicción o falsedad fáctica.
+    Retorna un diccionario indicando si hay contradicción fáctica,
+    sin porcentajes de confianza inventados.
     """
     datos = base_hechos if base_hechos is not None else cargar_base_hechos()
     hallazgos = evaluar_hechos_en_fragmento(texto, datos)
@@ -30,7 +31,6 @@ def validar_hechos(texto: str, base_hechos: Optional[Dict[str, Any]] = None) -> 
             return {
                 "es_falso": True,
                 "categoria": h.tipo,
-                "porcentaje": "98%",
                 "texto_correcto": h.evidencia or h.explicacion
             }
 

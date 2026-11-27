@@ -44,6 +44,8 @@ class ObservacionDetalle(BaseModel):
     evidencia: str = Field(default="", description="Datos contrastados, fuentes o fundamento disponible")
     fuentes: List[str] = Field(default_factory=list, description="Lista de fuentes oficiales o científicas consultadas")
     sugerencia: str = Field(default="", description="Propuesta constructiva para corregir o matizar el fragmento")
+    institucion_o_autor: Optional[str] = Field(default=None, description="Institución u organismo emisor de la fuente confiable")
+    titulo_documento: Optional[str] = Field(default=None, description="Título formal del documento o registro consultado")
 
 
 class ResumenEvaluacion(BaseModel):

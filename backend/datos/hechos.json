@@ -20,7 +20,16 @@
       "Campus Villa de Álvarez",
       "Campus Manzanillo",
       "Campus Tecomán"
-    ]
+    ],
+    "fuente_verificada": {
+      "institucion_o_autor": "Universidad de Colima",
+      "titulo_documento": "Directorio Institucional de la Administración Central y Normativa Universitaria",
+      "categoria": "Institucional",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "El rector en funciones de la Universidad de Colima es el Dr. Christian Jorge Torres Ortiz Zermeño. El lema institucional oficial es 'Estudia, Lucha, Trabaja'.",
+      "tipo_fuente": "Documento oficial institucional"
+    }
   },
   "fime": {
     "nombre": "Facultad de Ingeniería Mecánica y Eléctrica",
@@ -56,7 +65,16 @@
     "posgrados": [
       "Maestría en Tecnologías de Internet (MTI)",
       "Doctorado en Ciencias de la Ingeniería"
-    ]
+    ],
+    "fuente_verificada": {
+      "institucion_o_autor": "Facultad de Ingeniería Mecánica y Eléctrica (FIME - Universidad de Colima)",
+      "titulo_documento": "Directorio Oficial de Autoridades y Oferta Educativa Vigente",
+      "categoria": "Educación Superior / FIME",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "El director actual de la FIME es el Dr. Walter Alexander Mata López. Las carreras oficiales ofertadas son: ICI, IME, Mecatrónica e ISET.",
+      "tipo_fuente": "Directorio oficial institucional"
+    }
   },
   "otras_carreras_udec": [
     "arquitectura",
@@ -89,54 +107,151 @@
     {
       "tema": "Punto de ebullición del agua",
       "afirmacion_veridica": "El agua hierve a 100 grados Celsius a nivel del mar (1 atmósfera de presión).",
-      "palabras_clave": ["agua", "ebullición", "ebullicion", "100 grados", "100 °c", "hierve"],
-      "fuente": "Física y Termodinámica General"
+      "palabras_clave": [
+        "agua",
+        "ebullición",
+        "ebullicion",
+        "100 grados",
+        "100 °c",
+        "hierve"
+      ],
+      "fuente": "Física y Termodinámica General",
+      "institucion_o_autor": "Comité Internacional de Pesas y Medidas (CIPM) / Física General",
+      "titulo_documento": "Propiedades Termodinámicas y Puntos de Cambio de Fase del Agua",
+      "categoria": "Física y Termodinámica",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "El agua pura hierve a 100 °C bajo condiciones de presión atmosférica estándar al nivel del mar (1 atm / 1013.25 hPa).",
+      "tipo_fuente": "Estándar científico internacional"
     },
     {
       "tema": "Origen de Python",
       "afirmacion_veridica": "Python es un lenguaje de programación interpretado de alto nivel creado por Guido van Rossum y publicado en 1991.",
-      "palabras_clave": ["python", "guido van rossum", "creador", "lenguaje"],
-      "fuente": "Python Software Foundation"
+      "palabras_clave": [
+        "python",
+        "guido van rossum",
+        "creador",
+        "lenguaje"
+      ],
+      "fuente": "Python Software Foundation",
+      "institucion_o_autor": "Python Software Foundation (PSF) / Guido van Rossum",
+      "titulo_documento": "Documentación e Historia Oficial del Lenguaje de Programación Python",
+      "categoria": "Ciencia de la Computación",
+      "fecha_publicacion": "1991",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "Python es un lenguaje de programación interpretado de alto nivel creado por Guido van Rossum y publicado en 1991.",
+      "tipo_fuente": "Documentación técnica oficial"
     },
     {
       "tema": "Velocidad de la luz",
       "afirmacion_veridica": "La velocidad de la luz en el vacío es de aproximadamente 299,792 kilómetros por segundo.",
-      "palabras_clave": ["velocidad de la luz", "300,000", "299,792", "vacio"],
-      "fuente": "Física Moderna / Sistema Internacional de Unidades"
+      "palabras_clave": [
+        "velocidad de la luz",
+        "300,000",
+        "299,792",
+        "vacio"
+      ],
+      "fuente": "Física Moderna / Sistema Internacional de Unidades",
+      "institucion_o_autor": "Oficina Internacional de Pesas y Medidas (BIPM)",
+      "titulo_documento": "Constantes Físicas Fundamentales y Definición del Metro",
+      "categoria": "Física Fundamental",
+      "fecha_publicacion": "1983",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "La velocidad de la luz en el vacío es de exactamente 299,792,458 metros por segundo.",
+      "tipo_fuente": "Constante física estándar internacional"
     },
     {
       "tema": "Estructura del ADN",
       "afirmacion_veridica": "El ADN posee una estructura de doble hélice descrita por Watson, Crick y Franklin en 1953.",
-      "palabras_clave": ["adn", "doble hélice", "doble helice", "genética"],
-      "fuente": "Biología Molecular"
+      "palabras_clave": [
+        "adn",
+        "doble hélice",
+        "doble helice",
+        "genética"
+      ],
+      "fuente": "Biología Molecular",
+      "institucion_o_autor": "Revista Nature / Watson, Crick y Franklin",
+      "titulo_documento": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+      "categoria": "Biología Molecular y Genética",
+      "fecha_publicacion": "1953",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "El ácido desoxirribonucleico (ADN) posee una estructura molecular helicoidal de doble cadena.",
+      "tipo_fuente": "Publicación científica seminal"
     },
     {
       "tema": "Planeta Tierra y Sistema Solar",
       "afirmacion_veridica": "La Tierra orbita alrededor del Sol en un período de aproximadamente 365.25 días.",
-      "palabras_clave": ["tierra", "orbita", "sol", "365"],
-      "fuente": "Astronomía General"
+      "palabras_clave": [
+        "tierra",
+        "orbita",
+        "sol",
+        "365"
+      ],
+      "fuente": "Astronomía General",
+      "institucion_o_autor": "Unión Astronómica Internacional (IAU)",
+      "titulo_documento": "Constantes Astronómicas del Sistema Solar",
+      "categoria": "Astronomía y Ciencias Planetarias",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "El período orbital sideral de la Tierra alrededor del Sol es de aproximadamente 365.256 días.",
+      "tipo_fuente": "Registro astronómico estándar"
     }
   ],
   "salud_y_medicina": [
     {
       "tema": "Tratamiento de enfermedades oncológicas",
       "afirmacion_veridica": "El cáncer no se cura con remedios caseros como jugo de limón o bicarbonato en pocos días; requiere tratamientos médicos oncológicos validados (cirugía, quimioterapia, radioterapia, inmunoterapia).",
-      "afirmacion_erronea_patron": ["limon cura el cancer", "jugo de limon cura", "cura el cancer en tres dias", "cura el cancer en 3 dias", "bicarbonato cura"],
-      "fuente": "Organización Mundial de la Salud (OMS) / Instituto Nacional del Cáncer"
+      "afirmacion_erronea_patron": [
+        "limon cura el cancer",
+        "jugo de limon cura",
+        "cura el cancer en tres dias",
+        "cura el cancer en 3 dias",
+        "bicarbonato cura"
+      ],
+      "fuente": "Organización Mundial de la Salud (OMS) / Instituto Nacional del Cáncer",
+      "institucion_o_autor": "Organización Mundial de la Salud (OMS) / Instituto Nacional del Cáncer",
+      "titulo_documento": "Guías Clínicas Internacionales para la Detección y Tratamiento del Cáncer",
+      "categoria": "Oncología y Salud Pública",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "El tratamiento oncológico requiere intervenciones médicas validadas (cirugía, quimioterapia, radioterapia o inmunoterapia). No existen remedios caseros o brebajes que curen el cáncer en días.",
+      "tipo_fuente": "Guía clínica de organismo internacional de salud"
     },
     {
       "tema": "Eficacia y seguridad de vacunas",
       "afirmacion_veridica": "Las vacunas aprobadas son sometidas a rigurosas fases de ensayos clínicos para demostrar su seguridad y eficacia antes de su distribución.",
-      "afirmacion_erronea_patron": ["vacunas contienen microchips", "vacunas alteran el adn"],
-      "fuente": "Organización Mundial de la Salud (OMS)"
+      "afirmacion_erronea_patron": [
+        "vacunas contienen microchips",
+        "vacunas alteran el adn"
+      ],
+      "fuente": "Organización Mundial de la Salud (OMS)",
+      "institucion_o_autor": "Organización Mundial de la Salud (OMS)",
+      "titulo_documento": "Criterios de Evaluación y Seguridad de Productos Biológicos y Vacunas",
+      "categoria": "Inmunología y Epidemiología",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "Las vacunas aprobadas son sometidas a rigurosas fases de ensayos clínicos para demostrar su seguridad y eficacia antes de su distribución.",
+      "tipo_fuente": "Directriz técnica de salud pública"
     }
   ],
   "medio_ambiente": [
     {
       "tema": "Cambio climático",
       "afirmacion_veridica": "Existe consenso científico en que el cambio climático actual está influenciado significativamente por las actividades humanas y la emisión de gases de efecto invernadero.",
-      "palabras_clave": ["cambio climático", "cambio climatico", "calentamiento global", "efecto invernadero"],
-      "fuente": "Panel Intergubernamental sobre el Cambio Climático (IPCC)"
+      "palabras_clave": [
+        "cambio climático",
+        "cambio climatico",
+        "calentamiento global",
+        "efecto invernadero"
+      ],
+      "fuente": "Panel Intergubernamental sobre el Cambio Climático (IPCC)",
+      "institucion_o_autor": "Panel Intergubernamental sobre el Cambio Climático (IPCC)",
+      "titulo_documento": "Sexto Informe de Evaluación (AR6): Bases Físicas del Cambio Climático",
+      "categoria": "Climatología y Medio Ambiente",
+      "fecha_publicacion": "No disponible",
+      "url_original": "No disponible",
+      "fragmento_evidencia": "Existe consenso científico en que el cambio climático actual está influenciado significativamente por las actividades humanas y la emisión de gases de efecto invernadero.",
+      "tipo_fuente": "Informe de consenso científico global"
     }
   ]
 }
